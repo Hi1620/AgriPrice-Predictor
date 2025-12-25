@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Enhanced agricultural dashboard color palette */
+  --background: #ffffff; /* Background color for the entire dashboard */
+  --foreground: #4b5563; /* Main text color */
+  --card: #fffbeb; /* Background color for card components */
+  --card-foreground: #4b5563; /* Text color for card components */
+  --popover: #ffffff; /* Background color for popovers */
+  --popover-foreground: #4b5563; /* Text color for popovers */
+  --primary: #ea580c; /* Primary action buttons and highlights */
+  --primary-foreground: #ffffff; /* Text color for primary buttons */
+  --secondary: #f97316; /* Accent for hover effects and notifications */
+  --secondary-foreground: #ffffff; /* Text color for secondary actions */
+  --muted: #fef2f2; /* Muted text color for less important information */
+  --muted-foreground: #4b5563; /* Text color for muted elements */
+  --accent: #f97316; /* Used for emphasis on key metrics */
+  --accent-foreground: #ffffff; /* Text color for accent elements */
+  --destructive: #dc2626; /* Color for error messages */
+  --destructive-foreground: #ffffff; /* Text color for destructive actions */
+  --border: #e5e7eb; /* Border color for inputs and cards */
+  --input: #ffffff; /* Background color for input fields */
+  --ring: #f97316; /* Focus ring color */
+  --chart-1: #ea580c; /* Color for first chart data series */
+  --chart-2: #f97316; /* Color for second chart data series */
+  --chart-3: #dc2626; /* Color for third chart data series */
+  --chart-4: #4b5563; /* Color for fourth chart data series */
+  --chart-5: #fef2f2; /* Color for fifth chart data series */
+  --radius: 0.5rem; /* Corner rounding for cards and buttons */
+  --sidebar: #ffffff; /* Background color for sidebar */
+  --sidebar-foreground: #4b5563; /* Text color for sidebar */
+  --sidebar-primary: #ea580c; /* Primary color for sidebar highlights */
+  --sidebar-primary-foreground: #ffffff; /* Text color for primary sidebar elements */
+  --sidebar-accent: #f97316; /* Accent color for sidebar notifications */
+  --sidebar-accent-foreground: #ffffff; /* Text color for sidebar accents */
+  --sidebar-border: #e5e7eb; /* Border color for sidebar */
+  --sidebar-ring: #f97316; /* Focus ring color for sidebar elements */
+}
+
+.dark {
+  /* Dark mode colors for agricultural dashboard */
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --card: #1e293b;
+  --card-foreground: #f1f5f9;
+  --popover: #1e293b;
+  --popover-foreground: #f1f5f9;
+  --primary: #f97316;
+  --primary-foreground: #0f172a;
+  --secondary: #ea580c;
+  --secondary-foreground: #f1f5f9;
+  --muted: #334155;
+  --muted-foreground: #94a3b8;
+  --accent: #f97316;
+  --accent-foreground: #0f172a;
+  --destructive: #ef4444;
+  --destructive-foreground: #f1f5f9;
+  --border: #334155;
+  --input: #1e293b;
+  --ring: #f97316;
+  --chart-1: #f97316;
+  --chart-2: #ea580c;
+  --chart-3: #ef4444;
+  --chart-4: #94a3b8;
+  --chart-5: #334155;
+  --sidebar: #1e293b;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #f97316;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #ea580c;
+  --sidebar-accent-foreground: #f1f5f9;
+  --sidebar-border: #334155;
+  --sidebar-ring: #f97316;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom animations for dashboard */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(249, 115, 22, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.6);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slide-up 0.5s ease-out;
+}
